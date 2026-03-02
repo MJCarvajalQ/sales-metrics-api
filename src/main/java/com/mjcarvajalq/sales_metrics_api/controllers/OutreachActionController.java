@@ -5,6 +5,8 @@ import com.mjcarvajalq.sales_metrics_api.dto.CreateOutreachActionResponse;
 import com.mjcarvajalq.sales_metrics_api.dto.OutreachActionResponse;
 import com.mjcarvajalq.sales_metrics_api.dto.OutreachActionDetailResponse;
 import com.mjcarvajalq.sales_metrics_api.services.OutreachActionService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,10 +20,12 @@ import java.util.List;
 @RequestMapping("/api/actions")
 @RequiredArgsConstructor
 @Slf4j
+@Tag(name = "Outreach Actions", description = "Manage sales outreach actions")
 public class OutreachActionController {
 
     private final OutreachActionService outreachActionService;
 
+    @Operation(summary = "Create an outreach action")
     @PostMapping
     public ResponseEntity<CreateOutreachActionResponse> createAction(@Valid @RequestBody CreateOutreachActionRequest request){
         log.info("Creating outreach action for user: {}", request.getUserId());
@@ -30,12 +34,14 @@ public class OutreachActionController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Get all outreach actions")
     @GetMapping
     public ResponseEntity<List<OutreachActionResponse>> getAllActions() {
         List<OutreachActionResponse> actions = outreachActionService.getAllActions();
         return ResponseEntity.ok(actions);
     }
 
+    @Operation(summary = "Get outreach action by ID")
     @GetMapping("/{id}")
     public ResponseEntity<OutreachActionDetailResponse> getActionById(@PathVariable Long id) {
         log.info("Fetching outreach action with ID: {}", id);

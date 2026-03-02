@@ -13,6 +13,7 @@ A Spring Boot REST API for tracking sales outreach activities and metrics.
 - [Architecture](#architecture)
 - [Database Schema](#database-schema)
 - [Setup Instructions](#setup-instructions)
+- [API Documentation](#api-documentation)
 - [API Testing](#api-testing)
 - [Sample Data](#sample-data)
 - [Known Issues & Next Steps](#known-issues--next-steps)
@@ -287,6 +288,15 @@ To verify your Docker Compose setup is working correctly, follow these steps:
      - Password: `sales_password`
    - Verify you can see the database and tables created by Liquibase
 
+## API Documentation
+
+Once the application is running, interactive API documentation is available via Swagger UI:
+
+- **Swagger UI**: http://localhost:8080/swagger-ui.html
+- **OpenAPI JSON spec**: http://localhost:8080/api-docs
+
+You can browse all endpoints, view request/response schemas, and test the API directly from the browser.
+
 ## API Testing
 
 ### Create Outreach Action
@@ -376,7 +386,7 @@ The application loads test data on startup:
 * 📊 Metrics calculations (actions per day, success rates)
 * 🔐 User authentication and authorization
 * 📥 Export actions/metrics to Excel (Apache POI)
-* 🌐 Swagger/OpenAPI documentation
+* ✅ Swagger/OpenAPI documentation
 * 🧪 Unit and integration testing
 * 🧭 Frontend dashboard (React/Angular)
 
